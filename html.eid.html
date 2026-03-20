@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Mubarak 🌿</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background: linear-gradient(to bottom, #e6f7ec, #d4f4dd, #f0fbf5);
+  color:#2d3a2d;
+  overflow:hidden;
+}
+
+/* MASJID */
+.mosque{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  opacity:0.2;
+}
+
+/* KETUPAT REAL */
+.ketupat{
+  position:absolute;
+  top:0;
+  width:40px;
+  height:40px;
+  transform:rotate(45deg);
+  background: linear-gradient(45deg, #7ed957 50%, #ffd54f 50%);
+  border:2px solid rgba(0,0,0,0.1);
+  animation: swing 3s ease-in-out infinite;
+}
+
+.ketupat::before,
+.ketupat::after{
+  content:'';
+  position:absolute;
+  width:100%;
+  height:100%;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(0,0,0,0.1),
+    rgba(0,0,0,0.1) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+.ketupat::after{
+  transform:rotate(90deg);
+}
+
+/* tali */
+.ketupat-line{
+  position:absolute;
+  top:0;
+  width:2px;
+  height:40px;
+  background:#aaa;
+}
+
+/* animasi */
+@keyframes swing{
+  0%{transform:rotate(45deg);}
+  50%{transform:rotate(55deg);}
+  100%{transform:rotate(45deg);}
+}
+
+/* PAGE */
+.page{
+  display:none;
+  height:100vh;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+  flex-direction:column;
+  animation: fade 0.6s ease;
+  position:relative;
+  z-index:2;
+}
+
+.page.active{
+  display:flex;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* TITLE GLOW */
+h1{
+  font-size:32px;
+  color:#2d3a2d;
+  text-shadow:
+    0 0 5px rgba(126,217,87,0.6),
+    0 0 10px rgba(126,217,87,0.4),
+    0 0 20px rgba(126,217,87,0.3);
+}
+
+/* TEXT */
+.text-box{
+  max-width:650px;
+  background:rgba(255,255,255,0.7);
+  padding:25px;
+  border-radius:20px;
+  line-height:1.9;
+  font-size:14px;
+  backdrop-filter:blur(5px);
+}
+
+/* BUTTON */
+button{
+  padding:10px 25px;
+  border:none;
+  border-radius:25px;
+  background:#7ed957;
+  color:#fff;
+  cursor:pointer;
+  margin:8px;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#5ecf45;
+  transform:scale(1.05);
+}
+
+/* FOOTER */
+footer{
+  position:absolute;
+  bottom:15px;
+  width:100%;
+  text-align:center;
+  font-size:12px;
+  opacity:0.5;
+}
+</style>
+</head>
+
+<body>
+
+<!-- KETUPAT GANTUNG -->
+<div class="ketupat-line" style="left:20%;"></div>
+<div class="ketupat" style="left:20%; top:40px;"></div>
+
+<div class="ketupat-line" style="left:50%;"></div>
+<div class="ketupat" style="left:50%; top:40px; animation-delay:1s;"></div>
+
+<div class="ketupat-line" style="left:80%;"></div>
+<div class="ketupat" style="left:80%; top:40px; animation-delay:2s;"></div>
+
+<!-- MASJID -->
+<img src="masjid.png" class="mosque">
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Eid Mubarak 🌿</h1>
+  <p>Selamat Hari Raya Idul Fitri</p>
+  <button onclick="nextPage()">Open Message 💌</button>
+</div>
+
+<!-- PAGE 2 (PARAGRAF SATU) -->
+<div class="page" id="page2">
+  <div class="text-box">
+    <p>
+    Idul Fitri is not just about celebration, it’s about returning to a softer heart and a calmer soul, setelah semua yang kita lewati akhirnya kita sampai di titik ini, tempat dimana maaf terasa lebih ringan dan hati belajar untuk ikhlas, mungkin tidak semua hal bisa dijelaskan dengan kata-kata, tapi cukup dirasakan dan dimaafkan dengan perlahan, and in this moment, I truly hope your heart feels lighter, your days feel calmer, and your life slowly fills with peace and quiet happiness 🤍
+    </p>
+  </div>
+  <button onclick="prevPage()">Back</button>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<!-- PAGE 3 KHUSUS UCAPAN -->
+<div class="page" id="page3">
+  <div class="text-box">
+    <p>
+    Selamat Hari Raya Idul Fitri 🌙✨  
+    Minal Aidin Wal Faizin, mohon maaf lahir dan batin.  
+    Semoga segala khilaf termaafkan,  
+    dan hari yang suci ini membawa kedamaian, kebahagiaan,  
+    serta keberkahan untuk kita semua 🌿
+    </p>
+  </div>
+  <button onclick="prevPage()">Previous</button>
+</div>
+
+<footer>
+Made with warm heart 🌿
+</footer>
+
+<script>
+let currentPage = 1;
+const totalPages = 3;
+
+function showPage(page){
+  for(let i=1;i<=totalPages;i++){
+    document.getElementById("page"+i).classList.remove("active");
+  }
+  document.getElementById("page"+page).classList.add("active");
+}
+
+function nextPage(){
+  if(currentPage < totalPages){
+    currentPage++;
+    showPage(currentPage);
+  }
+}
+
+function prevPage(){
+  if(currentPage > 1){
+    currentPage--;
+    showPage(currentPage);
+  }
+}
+
+showPage(1);
+</script>
+
+</body>
+</html>
